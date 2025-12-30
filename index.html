@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みさ子ちゃんへのクイズ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;background:linear-gradient(#ecfdf5,#ccfbf1);min-height:100vh;padding:16px}
+.box{max-width:480px;margin:0 auto}
+h1{text-align:center;color:#115e59;font-size:26px;margin:10px 0}
+p.sub{text-align:center;color:#0f766e;margin-bottom:20px}
+.icon{text-align:center;font-size:50px;margin:10px 0}
+.btn{width:100%;padding:18px;margin:8px 0;background:#fff;border:2px solid #5eead4;border-radius:14px;font-size:18px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.btn:hover{background:#f0fdfa}
+.stop{background:#ef4444;color:#fff;border:none;font-size:20px;font-weight:bold;justify-content:center}
+.choice{font-weight:bold;color:#115e59}
+.choice.ok{background:#4ade80;color:#fff;border-color:#22c55e}
+.choice.ng{background:#f87171;color:#fff;border-color:#ef4444}
+.lbl{width:32px;height:32px;background:#ccfbf1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#0f766e}
+.card{background:#fff;padding:20px;border-radius:16px;margin:16px 0;box-shadow:0 2px 8px #0001}
+.era{color:#14b8a6;font-size:14px;margin-bottom:6px}
+.qtxt{font-size:20px;font-weight:bold;color:#115e59}
+.hint{background:#fef9c3;border:1px solid #fcd34d;padding:12px;border-radius:10px;text-align:center;color:#92400e;margin:10px 0}
+.hbtn{display:block;margin:10px auto;padding:10px 20px;background:#ccfbf1;border:none;border-radius:10px;color:#0f766e;font-size:16px;cursor:pointer}
+.prog{height:12px;background:#a7f3d0;border-radius:8px;margin:10px 0;overflow:hidden}
+.prog div{height:100%;background:#14b8a6}
+.res{text-align:center;padding:30px}
+.res .em{font-size:70px}
+.res .sc{font-size:44px;font-weight:bold;color:#0f766e;margin:10px 0}
+.retry{background:#14b8a6;color:#fff;border:none;font-weight:bold;justify-content:center}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var Q={showa:[{q:"「ひょっこりひょうたん島」の島の形は？",c:["スイカ","ひょうたん","りんご","バナナ"],a:1,h:"番組名がヒント",e:"昭和39年"},{q:"「上を向いて歩こう」の歌手は？",c:["美空ひばり","石原裕次郎","坂本九","フランク永井"],a:2,h:"スキヤキソング",e:"昭和36年"},{q:"「ウルトラマン」の故郷は？",c:["M78星雲","火星","金星","アンドロメダ"],a:0,h:"Mで始まる",e:"昭和41年"},{q:"昭和32年発売の国民車は？",c:["カローラ","サニー","スバル360","ブルーバード"],a:2,h:"てんとう虫",e:"昭和32年"},{q:"「仮面ライダー」の掛け声は？",c:["変身！","チェンジ！","ライダー！","ヘンゲ！"],a:0,h:"そのまま変わる",e:"昭和46年"},{q:"ピンク・レディーのヒット曲は？",c:["木綿のハンカチーフ","UFO","およげたいやきくん","北国の春"],a:1,h:"宇宙から来る",e:"昭和52年"},{q:"「キャンディキャンディ」の特徴は？",c:["長い黒髪","そばかす","メガネ","おさげ髪"],a:1,h:"顔にある模様",e:"昭和51年"},{q:"昭和47年返還の県は？",c:["北海道","沖縄県","鹿児島県","小笠原"],a:1,h:"南の島",e:"昭和47年"},{q:"「○○だよ全員集合」",c:["8時","7時","9時","10時"],a:0,h:"ゴールデン",e:"昭和44年"},{q:"大鵬の出身地は？",c:["モンゴル","北海道","青森県","秋田県"],a:1,h:"最北の地",e:"昭和35年"},{q:"「アタック25」の司会者は？",c:["久米宏","みのもんた","児玉清","関口宏"],a:2,h:"アタックチャンス",e:"昭和50年"},{q:"昭和43年開通の高速道路は？",c:["東名高速","名神高速","中央道","関越道"],a:0,h:"東京〜名古屋",e:"昭和43年"},{q:"「宇宙戦艦ヤマト」の目的地は？",c:["火星","イスカンダル","木星","アンドロメダ"],a:1,h:"地球を救う星",e:"昭和49年"},{q:"王貞治の世界記録は？",c:["755本","800本","868本","900本"],a:2,h:"8が並ぶ",e:"昭和55年"},{q:"「太陽にほえろ」のボスは？",c:["松田優作","石原裕次郎","渡哲也","舘ひろし"],a:1,h:"大スター",e:"昭和47年"},{q:"昭和53年開業の空港は？",c:["関西空港","成田空港","中部空港","新千歳"],a:1,h:"千葉県",e:"昭和53年"},{q:"「銀河鉄道999」の主人公は？",c:["大鉄","鉄郎","鉄男","哲郎"],a:1,h:"てつ",e:"昭和53年"},{q:"千代の富士の愛称は？",c:["ウルフ","タイガー","ライオン","ベアー"],a:0,h:"オオカミ",e:"昭和56年"},{q:"美空ひばりのデビュー曲は？",c:["悲しき口笛","リンゴ追分","柔","川の流れのように"],a:0,h:"楽器",e:"昭和24年"},{q:"「あしたのジョー」主人公の苗字は？",c:["星","矢吹","力石","丹下"],a:1,h:"弓矢",e:"昭和45年"},{q:"ファミコンの発売年は？",c:["昭和56年","昭和57年","昭和58年","昭和59年"],a:2,h:"家族PC",e:"昭和58年"},{q:"「北の国から」の舞台は？",c:["富良野","函館","青森","岩手"],a:0,h:"ラベンダー",e:"昭和56年"},{q:"ガンダム放送開始年は？",c:["昭和50年","昭和52年","昭和54年","昭和56年"],a:2,h:"70年代末",e:"昭和54年"},{q:"「およげたいやきくん」の年は？",c:["昭和48年","昭和50年","昭和52年","昭和55年"],a:1,h:"真ん中",e:"昭和50年"},{q:"大河ドラマ開始年は？",c:["昭和35年","昭和38年","昭和40年","昭和45年"],a:1,h:"歴史ドラマ",e:"昭和38年"}],food:[{q:"すき焼きに欠かせない野菜は？",c:["きゃべつ","レタス","白菜","ほうれん草"],a:2,h:"冬の葉物",e:"鍋料理"},{q:"天ぷらにつけるものは？",c:["ポン酢","天つゆ","ケチャップ","マヨネーズ"],a:1,h:"天がつく",e:"江戸時代"},{q:"正月に飲む縁起物は？",c:["日本酒","お屠蘇","甘酒","焼酎"],a:1,h:"邪気払い",e:"伝統"},{q:"味噌汁の具は豆腐と？",c:["こんにゃく","もやし","わかめ","レタス"],a:2,h:"海の野菜",e:"家庭料理"},{q:"おにぎりの定番の中身は？",c:["チーズ","チョコ","梅干し","バター"],a:2,h:"すっぱい",e:"伝統"},{q:"さんまに絞るものは？",c:["レモン","みかん","すだち","グレープフルーツ"],a:2,h:"緑の柑橘",e:"秋の味覚"},{q:"お好み焼き発祥の地は？",c:["東京","大阪","広島","京都"],a:1,h:"粉もん",e:"昭和"},{q:"茶碗蒸しの定番具は？",c:["エビ","イカ","タコ","銀杏"],a:3,h:"黄色い実",e:"日本料理"},{q:"ぬか漬けに必要なものは？",c:["塩","砂糖","ぬか床","酢"],a:2,h:"米から",e:"保存食"},{q:"赤飯に入っている豆は？",c:["大豆","黒豆","小豆","そら豆"],a:2,h:"赤い色",e:"お祝い"},{q:"三色団子の色は桃白と？",c:["黄色","緑","青","赤"],a:1,h:"草の色",e:"和菓子"},{q:"きんぴらの由来は？",c:["地名","人名","動物","植物"],a:1,h:"金太郎の息子",e:"家庭料理"},{q:"いなり寿司の皮は？",c:["こんにゃく","油揚げ","湯葉","のり"],a:1,h:"揚げた豆腐",e:"伝統"},{q:"もんじゃ焼きの名物地は？",c:["浅草","築地","月島","上野"],a:2,h:"島がつく",e:"東京"},{q:"精進料理で使わないものは？",c:["野菜","豆腐","肉","海藻"],a:2,h:"動物性",e:"仏教"},{q:"甘酒は何から作る？",c:["麦","米","そば","芋"],a:1,h:"餅と同じ",e:"伝統飲料"},{q:"鏡開きで食べるものは？",c:["焼き餅","おしるこ","きなこ餅","あべかわ"],a:1,h:"小豆汁",e:"1月11日"},{q:"握り寿司発祥の地は？",c:["大阪","京都","江戸","金沢"],a:2,h:"江戸前",e:"江戸時代"},{q:"七味に入っていないのは？",c:["山椒","ごま","わさび","陳皮"],a:2,h:"緑のすりおろし",e:"香辛料"},{q:"卵焼き用鍋の形は？",c:["丸型","四角型","三角型","星型"],a:1,h:"巻きやすい",e:"調理器具"},{q:"筑前煮の別名は？",c:["煮しめ","がめ煮","肉じゃが","治部煮"],a:1,h:"がで始まる",e:"福岡"},{q:"懐石料理は何のため？",c:["お祝い","お茶会","法事","正月"],a:1,h:"茶道",e:"日本料理"},{q:"五目ご飯の五目とは？",c:["5種類","いろいろ","5人前","5回"],a:1,h:"数は不定",e:"家庭料理"},{q:"白玉団子は何の粉？",c:["小麦粉","片栗粉","白玉粉","きなこ"],a:2,h:"名前と同じ",e:"和菓子"},{q:"土用しじみはいつ？",c:["春","夏","秋","冬"],a:1,h:"丑の日",e:"伝統"}],culture:[{q:"お年玉を入れる袋は？",c:["のし袋","ポチ袋","祝儀袋","紙袋"],a:1,h:"ポチという音",e:"伝統"},{q:"ひな祭りに飾る花は？",c:["桜","梅","桃","菊"],a:2,h:"桃の節句",e:"3月3日"},{q:"日本の国技は？",c:["柔道","剣道","相撲","空手"],a:2,h:"土俵",e:"伝統"},{q:"鶴の恩返しで織ったものは？",c:["着物","反物","帯","布"],a:1,h:"布のこと",e:"昔話"},{q:"正月に玄関に飾るものは？",c:["ひな人形","こいのぼり","門松","七夕飾り"],a:2,h:"松竹梅",e:"伝統"},{q:"だるまの目を入れる時は？",c:["買った時","願い事の時","正月","節分"],a:1,h:"願いを込めて",e:"縁起物"},{q:"わらしべ長者の最初の持ち物は？",c:["石","わらしべ","お金","米"],a:1,h:"題名",e:"昔話"},{q:"敬老の日に贈る花は？",c:["カーネーション","バラ","りんどう","ひまわり"],a:2,h:"秋の紫花",e:"9月"},{q:"節分に関係ないのは？",c:["豆まき","恵方巻","柏餅","鬼"],a:2,h:"5月",e:"2月3日"},{q:"盆踊りで使う楽器は？",c:["ピアノ","太鼓","バイオリン","ギター"],a:1,h:"叩く",e:"夏"},{q:"力太郎は何から生まれた？",c:["桃","竹","垢","岩"],a:2,h:"体を洗うと出る",e:"昔話"},{q:"十五夜に供える植物は？",c:["桜","ススキ","松","梅"],a:1,h:"秋の草",e:"お月見"},{q:"羽子板を使う時期は？",c:["お正月","ひな祭り","七夕","お盆"],a:0,h:"新年",e:"伝統"},{q:"ねずみの嫁入りの最後の相手は？",c:["太陽","雲","風","ねずみ"],a:3,h:"同じ種類",e:"昔話"},{q:"お彼岸は年に何回？",c:["1回","2回","3回","4回"],a:1,h:"春と秋",e:"伝統"},{q:"文化の日は何月何日？",c:["10月10日","11月3日","11月23日","12月23日"],a:1,h:"11月上旬",e:"祝日"},{q:"天狗の特徴的な部分は？",c:["耳","鼻","口","目"],a:1,h:"長い",e:"妖怪"},{q:"しめ縄の白い紙の名前は？",c:["和紙","紙垂","障子紙","半紙"],a:1,h:"しで",e:"神道"},{q:"こぶとりじいさんで取れたものは？",c:["しわ","こぶ","ひげ","ほくろ"],a:1,h:"題名",e:"昔話"},{q:"お宮参りは生後何日？",c:["7日","30日","100日","1年"],a:1,h:"約1ヶ月",e:"伝統"},{q:"還暦は何歳？",c:["50歳","60歳","70歳","80歳"],a:1,h:"干支一周",e:"長寿祝い"},{q:"笠地蔵でかぶせたものは？",c:["笠","手ぬぐい","マフラー","帽子"],a:0,h:"題名",e:"昔話"},{q:"喜寿は何歳？",c:["66歳","70歳","77歳","88歳"],a:2,h:"七が二つ",e:"長寿祝い"},{q:"おおきなかぶで最後に手伝ったのは？",c:["犬","猫","ねずみ","うさぎ"],a:2,h:"小さい動物",e:"民話"},{q:"のきばとは？",c:["屋根の端","庭の木","井戸","門"],a:0,h:"軒の端",e:"七夕"}],proverb:[{q:"○○の耳に念仏",c:["猫","犬","馬","牛"],a:2,h:"蹄がある",e:"ことわざ"},{q:"灯台○○暗し",c:["下","上","前","後"],a:0,h:"足元",e:"ことわざ"},{q:"果報は○○待て",c:["立って","寝て","座って","歩いて"],a:1,h:"楽な姿勢",e:"ことわざ"},{q:"一を聞いて○○を知る",c:["五","十","百","千"],a:1,h:"10倍",e:"ことわざ"},{q:"蛙の子は○○",c:["蛙","おたまじゃくし","魚","虫"],a:0,h:"親と同じ",e:"ことわざ"},{q:"論より○○",c:["行動","証拠","理屈","言葉"],a:1,h:"実際に示す",e:"ことわざ"},{q:"出る杭は○○○○",c:["伸びる","折れる","打たれる","抜かれる"],a:2,h:"攻撃される",e:"ことわざ"},{q:"能ある鷹は○○を隠す",c:["爪","羽","目","声"],a:0,h:"鋭いもの",e:"ことわざ"},{q:"○○の上の鯉",c:["滝","板","まな板","岩"],a:2,h:"料理場所",e:"ことわざ"},{q:"転ばぬ先の○○",c:["手","足","杖","石"],a:2,h:"歩く助け",e:"ことわざ"},{q:"知らぬが○○",c:["損","仏","薬","得"],a:1,h:"穏やか",e:"ことわざ"},{q:"安物買いの○○失い",c:["金","銭","得","物"],a:1,h:"小さいお金",e:"ことわざ"},{q:"○○も積もれば山となる",c:["砂","塵","雪","土"],a:1,h:"ほこり",e:"ことわざ"},{q:"亀の甲より○○の功",c:["年","人","手","日"],a:0,h:"経験",e:"ことわざ"},{q:"○○も木から落ちる",c:["鳥","猫","猿","熊"],a:2,h:"木登り上手",e:"ことわざ"},{q:"三つ子の○○百まで",c:["知恵","心","魂","癖"],a:2,h:"幼い性格",e:"ことわざ"},{q:"○○に小判",c:["犬","猫","鳥","馬"],a:1,h:"ニャー",e:"ことわざ"},{q:"触らぬ神に○○なし",c:["罰","祟り","災い","呪い"],a:1,h:"神の怒り",e:"ことわざ"},{q:"○○は口に苦し",c:["毒","良薬","真実","正直"],a:1,h:"体にいい",e:"ことわざ"},{q:"案ずるより○○が易し",c:["産む","言う","見る","聞く"],a:0,h:"赤ちゃん",e:"ことわざ"},{q:"井の中の蛙○○を知らず",c:["山","空","大海","世間"],a:2,h:"広い水",e:"ことわざ"},{q:"覆水○○に返らず",c:["盆","皿","杯","器"],a:0,h:"お盆",e:"ことわざ"},{q:"後悔○○に立たず",c:["前","先","今","昔"],a:1,h:"未来",e:"ことわざ"},{q:"船頭多くして船○○登る",c:["空に","山に","川を","海を"],a:1,h:"行かない場所",e:"ことわざ"},{q:"継続は○○なり",c:["力","勝利","成功","宝"],a:0,h:"パワー",e:"ことわざ"}]};
+var cats=[{id:'showa',n:'昭和の思い出',i:'📺'},{id:'food',n:'懐かしの味',i:'🍙'},{id:'culture',n:'日本の文化',i:'🎎'},{id:'proverb',n:'ことわざ',i:'📖'}];
+var lb=['あ','い','う','え'];
+var S={on:0,cat:'',qs:[],cur:0,sc:0,st:0,fb:'',sel:-1,hint:0,res:0};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function start(id){S={on:1,cat:id,qs:shuffle(Q[id].slice()),cur:0,sc:0,st:0,fb:'',sel:-1,hint:0,res:0};render();}
+function home(){S.on=0;render();}
+function hint(){S.hint=1;render();}
+function ans(i){if(S.fb)return;S.sel=i;var ok=i===S.qs[S.cur].a;S.fb=ok?'o':'x';if(ok){S.sc+=10+S.st*2;S.st++;}else S.st=0;render();setTimeout(function(){S.fb='';S.sel=-1;S.hint=0;if(S.cur<S.qs.length-1)S.cur++;else S.res=1;render();},1800);}
+function render(){var $=document.getElementById('app'),h='';
+if(!S.on){h='<div class="icon">🧠✨</div><h1>みさ子ちゃんへのクイズ</h1><p class="sub">4択クイズに答えてね！</p>';for(var i=0;i<cats.length;i++){var c=cats[i];h+='<button class="btn" onclick="start(\''+c.id+'\')"><span style="font-size:36px">'+c.i+'</span><span><b style="color:#115e59;font-size:20px">'+c.n+'</b><br><small style="color:#0f766e">全25問</small></span></button>';}$.innerHTML=h;return;}
+if(S.res){var p=Math.round(S.sc/S.qs.length/10*100),e=p>=80?'🎉':p>=60?'😄':p>=40?'😊':'💪',m=p>=80?'素晴らしい！':p>=60?'よくできました！':p>=40?'なかなか上手！':'また挑戦！';h='<div class="res"><div class="em">'+e+'</div><h1>みさ子ちゃん、'+m+'</h1><div class="sc">'+S.sc+'点</div><p>'+S.qs.length+'問中 正解率'+p+'%</p></div><button class="btn retry" onclick="start(\''+S.cat+'\')">🔄 もう一度</button><button class="btn" onclick="home()">🏠 ジャンル選択へ</button>';$.innerHTML=h;return;}
+var q=S.qs[S.cur],cat;for(var i=0;i<cats.length;i++)if(cats[i].id===S.cat)cat=cats[i];
+h='<button class="btn stop" onclick="home()">🏠 やめる</button>';
+h+='<div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#0f766e">'+cat.i+' '+cat.n+'</b><span style="background:#fff;padding:6px 12px;border-radius:8px"><small style="color:#0f766e">得点</small><br><b style="color:#115e59;font-size:18px">'+S.sc+'</b></span></div>';
+h+='<div style="font-size:14px;color:#0f766e;margin-top:12px">問題 '+(S.cur+1)+'/'+S.qs.length+(S.st>=2?' <span style="color:#f97316">🔥'+S.st+'連続！</span>':'')+'</div>';
+h+='<div class="prog"><div style="width:'+((S.cur+1)/S.qs.length*100)+'%"></div></div>';
+var em=S.fb==='o'?'😄':S.fb==='x'?'😊':S.st>=3?'🌟':'😊',ms=S.fb==='o'?'すばらしい！':S.fb==='x'?'惜しい！':S.st>=3?'絶好調！':'考えてみましょう';
+h+='<div style="text-align:center;margin:12px 0"><span style="font-size:40px">'+em+'</span><span style="background:#fff;padding:8px 14px;border-radius:12px;margin-left:10px;color:#0f766e">みさ子ちゃん、'+ms+'</span></div>';
+h+='<div class="card"><div class="era">'+q.e+'</div><div class="qtxt">'+q.q+'</div></div>';
+if(!S.hint&&!S.fb)h+='<button class="hbtn" onclick="hint()">💡 ヒントを見る</button>';
+if(S.hint)h+='<div class="hint">💡 '+q.h+'</div>';
+for(var i=0;i<q.c.length;i++){var cls='btn choice';if(S.fb){if(i===q.a)cls+=' ok';else if(i===S.sel)cls+=' ng';}h+='<button class="'+cls+'" onclick="ans('+i+')"'+(S.fb?' disabled':'')+'><span class="lbl">'+lb[i]+'</span><span>'+q.c[i]+'</span>'+(S.fb&&i===q.a?'<span style="margin-left:auto">⭕</span>':'')+(S.fb&&i===S.sel&&S.fb==='x'?'<span style="margin-left:auto">❌</span>':'')+'</button>';}
+$.innerHTML=h;}
+render();
+</script>
+</body>
+</html>
